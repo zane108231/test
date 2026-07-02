@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGL CYBER SENDER</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+    /* Inline fallback in case the external CSS doesn't load */
+    body {
+        background-color: #0d0d17;
+        color: #e0e0e0;
+        font-family: 'Rajdhani', sans-serif;
+    }
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    </style>
+</head>
+<body>
+    <div class="cyber-container">
+        <div class="cyber-header">
+            <div class="cyber-glitch" data-text="NGL MESSAGE SENDER">NGL MESSAGE SENDER</div>
+            <div class="cyber-subtitle">ZANE NI NAG UBRA TOL - ANONYMOUS MESSAGE DELIVERY SYSTEM</div>
+            <div class="cyber-divider"></div>
+        </div>
+
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <span class="cyber-card-icon">⎔</span>
+                <span class="cyber-card-title">MESSAGE PARAMETERS</span>
+            </div>
+            <form id="messageForm" class="cyber-form">
+                <div class="cyber-input-group">
+                    <label for="username" class="cyber-input-label">NGL USERNAME</label>
+                    <input type="text" id="username" required class="cyber-input" placeholder="ENTER TARGET USERNAME">
+                    <div class="cyber-input-border"></div>
+                </div>
+                
+                <!-- Add this profile display container -->
+                <div id="userProfileDisplay" class="cyber-profile-display" style="display: none;">
+                    <div class="cyber-profile-content">
+                        <img id="userPfp" class="cyber-profile-pic" src="" alt="Profile Picture">
+                        <div class="cyber-profile-info">
+                            <span id="userDisplayName" class="cyber-profile-name"></span>
+                            <span class="cyber-profile-bio">send me anonymous messages...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-input-group">
+                    <label class="cyber-input-label">MESSAGE SOURCE</label>
+                    <div class="cyber-mode-toggle">
+                        <label class="cyber-radio-label">
+                            <input type="radio" name="messageMode" value="manual" checked>
+                            <span>Custom message</span>
+                        </label>
+                        <label class="cyber-radio-label">
+                            <input type="radio" name="messageMode" value="random">
+                            <span>Random from ngl_messages.txt</span>
+                        </label>
+                    </div>
+                    <div id="randomModeInfo" class="cyber-mode-info" style="display: none;">
+                        <strong>No-repeat shuffle:</strong> picks from <span id="messagePoolCount">...</span> unique messages — none repeat until the full list is used, then reshuffles.
+                    </div>
+                </div>
+
+                <div class="cyber-input-group" id="manualMessageGroup">
+                    <label for="question" class="cyber-input-label">YOUR MESSAGE</label>
+                    <textarea id="question" class="cyber-textarea" placeholder="ENTER MESSAGE CONTENT"></textarea>
+                    <div class="cyber-input-border"></div>
+                </div>
+
+                <div class="cyber-input-group">
+                    <label class="cyber-input-label">SEND MODE</label>
+                    <div class="cyber-mode-toggle">
+                        <label class="cyber-radio-label">
+                            <input type="radio" name="sendMode" value="amount" checked>
+                            <span>By amount</span>
+                        </label>
+                        <label class="cyber-radio-label">
+                            <input type="radio" name="sendMode" value="duration">
+                            <span>By duration</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="cyber-input-group" id="amountGroup">
+                    <label for="count" class="cyber-input-label">MESSAGE QUANTITY</label>
+                    <input type="number" id="count" min="1" max="500" value="5" class="cyber-input" placeholder="1-500">
+                    <div class="cyber-input-border"></div>
+                </div>
+
+                <div class="cyber-input-group" id="durationGroup" style="display: none;">
+                    <label for="duration" class="cyber-input-label">DURATION (SECONDS)</label>
+                    <input type="number" id="duration" min="1" max="3600" value="60" class="cyber-input" placeholder="e.g. 60 = 1 minute">
+                    <div class="cyber-input-border"></div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="cyber-button">
+                    <span class="cyber-button-text">SEND MESSAGES</span>
+                    <span class="cyber-button-lights">
+                        <span class="cyber-button-light cyber-button-light-red"></span>
+                        <span class="cyber-button-light cyber-button-light-yellow"></span>
+                        <span class="cyber-button-light cyber-button-light-green"></span>
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <div class="cyber-card">
+            <div class="cyber-card-header">
+                <span class="cyber-card-icon">⎔</span>
+                <span class="cyber-card-title">TRANSMISSION LOG</span>
+            </div>
+            
+            <div class="cyber-progress-container">
+                <div id="progressBar" class="cyber-progress-bar">
+                    <div id="progress" class="cyber-progress-fill"></div>
+                </div>
+                <div class="cyber-progress-text" id="progressText">SYSTEM READY</div>
+            </div>
+
+            <div id="resultsContainer" class="cyber-log-container">
+                <!-- Results will appear here -->
+            </div>
+
+            <div id="summary" class="cyber-summary">
+                <!-- Summary will appear here -->
+            </div>
+        </div>
+
+        <div class="cyber-footer">
+            <div class="cyber-footer-text">NGL CYBER SENDER v1.0</div>
+            <div class="cyber-footer-lights">
+                <div class="cyber-footer-light"></div>
+                <div class="cyber-footer-light"></div>
+                <div class="cyber-footer-light"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
